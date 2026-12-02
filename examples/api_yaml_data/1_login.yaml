@@ -1,0 +1,36 @@
+基础配置: # 固定key
+  用例类型: ApiCase
+  用例标题: 登录测试用例
+
+前置脚本:
+  - "context.update({'username':'admin'})"
+
+后置脚本:
+  - "print('后置脚本')"
+
+用例步骤:
+- 发送登录请求: 
+    操作类型: 发送请求post
+    请求地址: "{{URL}}"
+    请求头:
+      Content-Type: "application/json"
+    URL参数:
+      s: /api/v1/auth/login
+    请求数据:
+      username: "{{username}}"
+      password: "admin123"
+    数据类型: json
+
+
+
+#- 发送登录请求:
+#    操作类型: 发送请求
+#    method: post
+#    url: "http://127.0.0.1:8000"
+#    headers:
+#      Content-Type: "application/json"
+#    params:
+#      s: "/api/v1/auth/login"
+#    data:
+#      username: "admin"
+#      password: "admin1234"
